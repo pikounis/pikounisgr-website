@@ -1,4 +1,4 @@
-const styles = (theme) => ({
+const styles = () => ({
     root: {
         position: 'absolute',
         right: 0,

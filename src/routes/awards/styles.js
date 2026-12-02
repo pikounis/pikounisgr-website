@@ -1,4 +1,4 @@
-const styles = ( theme ) => ({
+const styles = () => ({
     spacer: {
         paddingBottom: 70,
     },

@@ -10,6 +10,14 @@ import googleMaps from '../../../../assets/maps/gmaps.png';
 import appleMaps from '../../../../assets/maps/apple_maps.png';
 import waze from '../../../../assets/maps/waze.png';
 
+const appleMapsUrl = `https://maps.apple.com/?${new URLSearchParams({
+    address: 'Dionysou 70, 145 63 Kifissia, Greece',
+    ll: '38.084063,23.816829',
+    q: 'Dionysou 70',
+    _ext: 'EiYpNz5JYS8KQ0AxwoNdtaXPN0A5tRNvvVULQ0BBjFq0qZHSN0BQBA==',
+    t: 'm',
+})}`;
+
 function SimpleMenu({ classes }) {
     const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -48,7 +56,7 @@ function SimpleMenu({ classes }) {
                 <MenuItem
                     onClick={handleClose}
                     component="a"
-                    href="https://maps.apple.com/?address=Dionysou%2070,%20145%2063%20Kifissia,%20Greece&ll=38.084063,23.816829&q=Dionysou%2070&_ext=EiYpNz5JYS8KQ0AxwoNdtaXPN0A5tRNvvVULQ0BBjFq0qZHSN0BQBA%3D%3D&t=m"
+                    href={appleMapsUrl}
                 >
                     <img
                         src={appleMaps}

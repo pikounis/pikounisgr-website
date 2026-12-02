@@ -12,7 +12,7 @@ const Home = ({ classes }) => (
             <div className={classes.photoDiv} />
         </div>
         <div className={classes.logoHome}>
-            <img src={pikLogo} className={classes.logoSize} />
+            <img src={pikLogo} className={classes.logoSize} alt="Pikounis logo" />
         </div>
 
         <Container maxWidth="lg" className={classes.spacer}>
