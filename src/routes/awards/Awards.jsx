@@ -74,7 +74,7 @@ const Awards = ({ classes }) => {
     const close = () => setSelected(null);
 
     return (
-        <div className={classes.page}>
+        <div>
             <PageHero title="awards" intro="awardsIntro" />
 
             <Container maxWidth="lg" className={classes.content}>

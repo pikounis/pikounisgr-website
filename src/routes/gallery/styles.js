@@ -7,10 +7,6 @@ const styles = (theme) => {
     const { primary, common } = theme.palette;
 
     return {
-        page: {
-            // Leave room for the navigation, which is overlaid at the top of every page.
-            paddingTop: theme.spacing(8),
-        },
         content: {
             // Pull the photos up so they overlap the bottom of the banner.
             marginTop: theme.spacing(-8),

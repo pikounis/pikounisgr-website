@@ -5,10 +5,6 @@ const styles = (theme) => {
     const border = `1px solid ${alpha(theme.palette.common.black, 0.08)}`;
 
     return {
-        page: {
-            // Leave room for the navigation, which is overlaid at the top of every page.
-            paddingTop: theme.spacing(8),
-        },
         content: {
             // Pull the first section up so it overlaps the bottom of the banner.
             marginTop: theme.spacing(-8),

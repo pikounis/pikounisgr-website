@@ -25,7 +25,7 @@ const features = [
 ];
 
 const YachtSupplies = ({ classes }) => (
-    <div className={classes.page}>
+    <div>
         <PageHero title="yachtSupplies" intro="yachtIntro" image={heroImage} />
 
         <Container maxWidth="lg" className={classes.content}>

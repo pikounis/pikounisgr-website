@@ -6,10 +6,6 @@ const styles = (theme) => {
     const shadow = `0 4px 16px ${alpha(common.black, 0.06)}`;
 
     return {
-        page: {
-            // Leave room for the navigation, which is overlaid at the top of every page.
-            paddingTop: theme.spacing(8),
-        },
         content: {
             // Pull the first block up so it overlaps the bottom of the banner.
             marginTop: theme.spacing(-8),

@@ -1,24 +1,25 @@
-import { useTheme } from '@mui/material/styles';
-import { withStyles } from 'libraries/styles';
-import { useMediaQuery } from '@mui/material';
-import SimpleMenu from './components/simpleMenu';
-import styles from './styles';
-import SimpleTabs from './components/simpleTabs';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router';
+import NavBar from './components/navBar';
 import Footer from './components/footer';
 
-const Layout = ({ classes, children }) => {
-    const theme = useTheme();
-    // MUI v5+ down() is exclusive; down('lg') matches v4's inclusive down('md').
-    const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
+const Layout = ({ children }) => {
+    const { pathname } = useLocation();
+
+    // Start each page at the top, like a normal page load.
+    // (Braces matter: newer browsers return a Promise from scrollTo, and an effect
+    // must return nothing or a cleanup function.)
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
 
     return (
-        <div className={classes.root}>
-            {isMobile ? <SimpleMenu /> : <SimpleTabs />}
-
-            {children}
+        <div>
+            <NavBar />
+            <main>{children}</main>
             <Footer />
         </div>
     );
 };
 
-export default withStyles(styles)(Layout);
+export default Layout;

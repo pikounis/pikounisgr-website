@@ -90,7 +90,7 @@ const DetailCard = ({
 };
 
 const Contact = ({ classes }) => (
-    <div className={classes.page}>
+    <div>
         <PageHero title="contact" intro="contactIntro" />
 
         <Container maxWidth="lg" className={classes.content}>

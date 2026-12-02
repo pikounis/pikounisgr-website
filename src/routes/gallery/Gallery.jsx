@@ -58,7 +58,7 @@ const Gallery = ({ classes }) => {
     const label = (index) => t('photoOf', { n: index + 1, total: photos.length });
 
     return (
-        <div className={classes.page}>
+        <div>
             <PageHero title="gallery" intro="galleryIntro" />
 
             <Container maxWidth="lg" className={classes.content}>

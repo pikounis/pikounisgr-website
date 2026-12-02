@@ -5,11 +5,6 @@ const styles = (theme) => {
     const border = `1px solid ${alpha(theme.palette.common.black, 0.08)}`;
 
     return {
-        page: {
-            // Leave room for the navigation, which is overlaid at the top of every page.
-            // (Padding, not margin: a margin here would collapse and move the navigation too.)
-            paddingTop: theme.spacing(8),
-        },
         content: {
             // Pull the cards up so they overlap the bottom of the banner.
             marginTop: theme.spacing(-8),
