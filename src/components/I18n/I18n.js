@@ -17,6 +17,13 @@ const translations = {
         whoWeAre: 'Ποιοι είμαστε',
         contact: 'Επικοινωνία',
         timeOpen: 'Δευτέρα - Σάββατο, 8:00πμ - 3:00μμ',
+        contactIntro: 'Τηλεφωνήστε μας, στείλτε μας email ή ελάτε στο κατάστημά μας στην Κηφισιά.',
+        phone: 'Τηλέφωνο',
+        email: 'Email',
+        addressLabel: 'Διεύθυνση',
+        openingHours: 'Ωράριο',
+        directions: 'Οδηγίες',
+        findUs: 'Πώς θα μας βρείτε',
         theNamePikounis: 'Tο όνομα Πικούνης αποτελεί ορόσημο για την αγορά φρέσκου ψαριού,' +
             ' αφού μας εμπιστεύονται τα καλύτερα εστιατόρια και ξενοδοχεία της Αθήνας.' +
             ' Επισκεφθείτε σήμερα κιόλας το κατάστημα μας στην Κηφισιά για να ανακαλύψετε' +
@@ -48,6 +55,13 @@ const translations = {
         whoWeAre: 'Who we are',
         contact: 'Contact',
         timeOpen: 'Monday - Saturday, 8:00am - 3:00pm',
+        contactIntro: 'Call us, send us an email or visit our shop in Kifisia.',
+        phone: 'Phone',
+        email: 'Email',
+        addressLabel: 'Address',
+        openingHours: 'Opening hours',
+        directions: 'Directions',
+        findUs: 'How to find us',
         theNamePikounis: 'The name Pikounis is the definition of fresh fish since the best restaurants ' +
             'and hotels of athens prefer us. Visit today our store in Kifisia to discover a unique store ' +
             'and the wide selection of fish, even the rare ones.',
