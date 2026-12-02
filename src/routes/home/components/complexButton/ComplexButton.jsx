@@ -1,15 +1,12 @@
-import React from 'react';
 import { withStyles } from 'libraries/styles';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
-import MenuItem from '@mui/material/MenuItem';
 import photo1 from '../../../../assets/yacht.png';
 import photo2 from '../../../../assets/awards/cert2.png';
 import photo3 from '../../../../assets/gallery/26.png';
 import photo4 from '../../../../assets/news/profile.png';
 import I18n from '../../../../components/I18n/I18n';
 import styles from './styles';
-import { changeRoute } from '../../../../models/ui';
 
 const images = [
     {
@@ -43,7 +40,7 @@ const ComplexButton = ({ classes }) => (
         {images.map((image) => (
             <ButtonBase
                 focusRipple
-                key={image.title}
+                key={image.link}
                 className={classes.image}
                 focusVisibleClassName={classes.focusVisible}
                 style={{
@@ -51,9 +48,6 @@ const ComplexButton = ({ classes }) => (
                 }}
                 component={I18n.Link}
                 to={image.link}
-                onClick={() => {
-                    changeRoute('/yacht-supplies');
-                }}
             >
                 <span
                     className={classes.imageSrc}

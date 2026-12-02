@@ -10,7 +10,6 @@ import uk from 'assets/flags/uk.svg';
 import spain from 'assets/flags/spain.svg';
 import france from 'assets/flags/france.svg';
 import arabic from 'assets/flags/arabic.svg';
-import { changeRoute } from 'models/ui';
 import I18n from 'components/I18n/I18n';
 import RefLink from 'components/i18nLink';
 import styles from './styles';

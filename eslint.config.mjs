@@ -53,18 +53,9 @@ export default [
         },
     },
     {
-        // Create React App service worker reads build-time process.env values.
-        files: ['src/serviceWorker.js'],
-        languageOptions: { globals: { process: 'readonly' } },
-    },
-    {
-        // Build config runs in Node.
-        files: ['webpack/**/*.js', 'eslint.config.mjs'],
-        languageOptions: { globals: { ...globals.node }, sourceType: 'commonjs' },
+        // Build tooling config runs in Node.
+        files: ['vite.config.js', 'eslint.config.mjs'],
+        languageOptions: { globals: { ...globals.node } },
         rules: { 'import-x/no-extraneous-dependencies': 'off' },
-    },
-    {
-        files: ['eslint.config.mjs'],
-        languageOptions: { sourceType: 'module' },
     },
 ];

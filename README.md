@@ -1,24 +1,30 @@
-## Available Scripts
+# pikounis.gr
 
-In the project directory, you can run:
+Website for Pikounis fish market, built with React, MUI and Vite.
 
-### `yarn start`
+## Requirements
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Node 26 (see `.nvmrc`) and Yarn 1.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+```sh
+nvm use
+yarn install
+```
 
-### `yarn test`
+## Scripts
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Command        | What it does                                        |
+| -------------- | --------------------------------------------------- |
+| `yarn start`   | Dev server at http://localhost:5173 with hot reload |
+| `yarn build`   | Production build into `build/`                      |
+| `yarn preview` | Serve the production build locally                  |
+| `yarn lint`    | Run ESLint                                          |
 
-### `yarn build`
+## Structure
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+- `src/routes/` – one folder per page (home, yacht supplies, gallery, awards, contact, about)
+- `src/components/` – layout (navigation, footer) and shared components
+- `src/components/I18n/I18n.js` – Greek/English translations; English pages live under `/en`
+- `src/libraries/` – small local helpers (i18n links, `withStyles`)
+- `src/themes/` – MUI theme
+- `public/` – files served as-is (favicons, robots.txt)

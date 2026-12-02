@@ -1,78 +1,28 @@
 {
-  "name": "blue-functor-template",
+  "name": "pikounisgr-website",
+  "private": true,
   "version": "1.0.0",
-  "description": "In the project directory, you can run:",
-  "main": "index.js",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Blue-Functor/react-template.git"
-  },
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Blue-Functor/react-template/issues"
-  },
-  "homepage": "https://github.com/Blue-Functor/react-template#readme",
+  "type": "module",
   "scripts": {
-    "start": "webpack serve --config webpack/webpack.dev.js --open --host 0.0.0.0",
-    "build": "webpack --config webpack/webpack.prod.js",
-    "analyze": "webpack --env analyze=true --config webpack/webpack.prod.js",
-    "test": "jest --watch"
-  },
-  "babel": {
-    "presets": [
-      "@babel/preset-env",
-      [
-        "@babel/preset-react",
-        {
-          "runtime": "automatic"
-        }
-      ],
-      "@babel/preset-flow"
-    ],
-    "plugins": [
-      [
-        "transform-imports",
-        {
-          "lodash": {
-            "transform": "lodash/${member}",
-            "preventFullImport": true
-          }
-        }
-      ]
-    ]
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
-    "@reduxjs/toolkit": "^2.16.0",
-    "firebase": "^13.4.0",
-    "lodash": "^4.17.21",
-    "moment": "^2.29.1",
-    "notistack": "^3.0.2",
-    "prop-types": "^15.7.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-redux": "^9.3.1",
     "react-router": "^7.18.7",
-    "redux": "^5.0.1",
-    "redux-observable": "3.0.0-rc.3",
-    "rxjs": "^7.8.2",
-    "socket.io-client": "^4.8.4",
     "tss-react": "^4.9.21"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
-    "@babel/preset-env": "^8.1.5",
-    "@babel/preset-flow": "^8.1.5",
-    "@babel/preset-react": "^8.1.5",
     "@eslint/js": "^9.39.5",
     "@stylistic/eslint-plugin": "^6.0.1",
-    "babel-loader": "^10.1.1",
-    "babel-plugin-transform-imports": "^2.0.0",
-    "css-loader": "^7.1.5",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.39.5",
     "eslint-config-airbnb-extended": "^3.3.0",
     "eslint-plugin-import-x": "^4.18.1",
@@ -80,15 +30,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
-    "html-loader": "^5.1.0",
-    "html-webpack-plugin": "^5.6.8",
-    "moment-locales-webpack-plugin": "^1.2.0",
-    "style-loader": "^4.0.0",
-    "typescript": "^6",
-    "webpack": "^5.113.0",
-    "webpack-bundle-analyzer": "^5.4.3",
-    "webpack-cli": "^7.3.1",
-    "webpack-dev-server": "^6.1.0",
-    "webpack-merge": "^6.0.1"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
   }
 }

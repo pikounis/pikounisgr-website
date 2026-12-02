@@ -1,14 +1,6 @@
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import PhoneIcon from '@mui/icons-material/Phone';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import Grid from '@mui/material/Grid';
 import { useTheme } from '@mui/material/styles';
 import { withStyles } from 'libraries/styles';
 import { useMediaQuery } from '@mui/material';
-import I18n from '../I18n/I18n';
 import SimpleMenu from './components/simpleMenu';
 import styles from './styles';
 import SimpleTabs from './components/simpleTabs';

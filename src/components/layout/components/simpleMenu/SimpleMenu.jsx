@@ -1,7 +1,6 @@
 import React from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { changeRoute } from 'models/ui';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { withStyles } from 'libraries/styles';
@@ -39,56 +38,36 @@ const SimpleMenu = ({ classes }) => {
             >
                 <MenuItem
                     component={RefLink}
-                    ignoreLocale
                     to="/"
-                    onClick={() => {
-                        changeRoute('/');
-                        handleClose();
-                    }}
+                    onClick={handleClose}
                 >
                     <I18n t="home" />
                 </MenuItem>
                 <MenuItem
                     component={RefLink}
-                    ignoreLocale
                     to="/yacht-supplies"
-                    onClick={() => {
-                        changeRoute('/yacht-supplies');
-                        handleClose();
-                    }}
+                    onClick={handleClose}
                 >
                     <I18n t="yachtSupplies" />
                 </MenuItem>
                 <MenuItem
                     component={RefLink}
-                    ignoreLocale
                     to="/gallery"
-                    onClick={() => {
-                        changeRoute('/gallery');
-                        handleClose();
-                    }}
+                    onClick={handleClose}
                 >
                     <I18n t="gallery" />
                 </MenuItem>
                 <MenuItem
                     component={RefLink}
-                    ignoreLocale
                     to="/awards"
-                    onClick={() => {
-                        changeRoute('/awards');
-                        handleClose();
-                    }}
+                    onClick={handleClose}
                 >
                     <I18n t="awards" />
                 </MenuItem>
                 <MenuItem
                     component={RefLink}
-                    ignoreLocale
                     to="/contact"
-                    onClick={() => {
-                        changeRoute('/contact');
-                        handleClose();
-                    }}
+                    onClick={handleClose}
                 >
                     <I18n t="contact" />
                 </MenuItem>
