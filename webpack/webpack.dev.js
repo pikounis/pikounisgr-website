@@ -1,5 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable no-undef */
+const path = require('path');
 const { merge } = require('webpack-merge');
 const common = require('./webpack.config');
 const plugins = require('./plugins');
@@ -12,6 +13,10 @@ module.exports = merge(common, {
     },
     devServer: {
         historyApiFallback: true,
+        static: {
+            directory: path.resolve(__dirname, '../public'),
+            publicPath: '/public',
+        },
     },
     plugins: [...plugins],
 });

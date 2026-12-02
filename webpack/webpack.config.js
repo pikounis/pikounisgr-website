@@ -6,6 +6,7 @@ module.exports = {
         filename: '[contenthash].js',
         path: path.resolve(__dirname, '../build'),
         publicPath: '/',
+        clean: true,
     },
     resolve: {
         modules: [path.resolve(__dirname, '../src'), 'node_modules'],
@@ -27,18 +28,16 @@ module.exports = {
             },
             {
                 test: /\.(gif|woff|woff2|eot|ttf|otf)(\?[a-z0-9=.]+)?$/,
-                use: {
-                    loader: 'url-loader',
-                    options: { limit: 50000 },
-                },
+                type: 'asset',
+                parser: { dataUrlCondition: { maxSize: 50000 } },
             },
             {
                 test: /\.png$/,
-                use: { loader: 'file-loader' },
+                type: 'asset/resource',
             },
             {
                 test: /\.svg$/,
-                use: ['@svgr/webpack', 'url-loader'],
+                type: 'asset',
             },
         ],
     },
