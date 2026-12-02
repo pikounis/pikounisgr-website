@@ -1,19 +1,10 @@
-import { Route, Redirect } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 
-const PrivateRoute = ({ isAuthenticated, children, ...rest }) => (
-    <Route
-        {...rest}
-        render={({ location }) => (isAuthenticated ? (
-            children
-        ) : (
-            <Redirect
-                to={{
-                    pathname: '/login',
-                    state: { from: location },
-                }}
-            />
-        ))}
-    />
-);
+// Usage: <Route path="/x" element={<PrivateRoute isAuthenticated={...}><Page /></PrivateRoute>} />
+const PrivateRoute = ({ isAuthenticated, children }) => {
+    const location = useLocation();
+    if (isAuthenticated) return children;
+    return <Navigate to="/login" replace state={{ from: location }} />;
+};
 
 export default PrivateRoute;

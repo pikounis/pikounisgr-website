@@ -14,7 +14,7 @@ import PhoneIcon from '@material-ui/icons/Phone';
 import Languages from '../languages/languages';
 import LocationOnIcon from '@material-ui/icons/LocationOn';
 import I18n from '../../../I18n/I18n';
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 // import MenuIcon from '@material-ui/icons/Menu';
 
 const Footer = ({ classes }) => (

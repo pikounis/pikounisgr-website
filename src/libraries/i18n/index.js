@@ -10,7 +10,7 @@ import {
     Link as RRLink,
     NavLink as RRNavLink,
     useLocation,
-} from 'react-router-dom';
+} from 'react-router';
 
 const hasKey = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 
@@ -24,7 +24,6 @@ const prefixPath = (to, locale) => (to[0] === '/' ? `/${locale}${to}` : `${local
 const localize = (to, locale) => {
     if (!locale) return to;
     if (typeof to === 'string') return prefixPath(to, locale);
-    if (typeof to === 'function') return (location) => localize(to(location), locale);
     if (to && typeof to.pathname === 'string') return { ...to, pathname: prefixPath(to.pathname, locale) };
     return to;
 };

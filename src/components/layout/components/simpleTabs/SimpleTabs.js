@@ -1,5 +1,5 @@
 import { compose } from 'redux';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { withStyles } from '@material-ui/core/styles';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
