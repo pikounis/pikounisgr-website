@@ -1,10 +1,11 @@
 import { compose } from 'redux';
+import { useLocation } from 'react-router-dom';
 import { withStyles } from '@material-ui/core/styles';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
-import { changeRoute, tabIndex } from 'models/ui';
+import { changeRoute } from 'models/ui';
 import I18n from 'components/I18n/I18n';
 import { withProps } from 'libraries/components';
 import RefLink from 'components/i18nLink';
@@ -46,11 +47,18 @@ function a11yProps(index) {
     };
 }
 
+// Tab order must match the <Tab> elements below.
+const tabPaths = ['/', '/yacht-supplies', '/gallery', '/awards', '/contact'];
+
 const SimpleTabs = ({
     classes,
-    tabIndex,
     changeRoute,
 }) => {
+    // Derive the selected tab from the URL (ignoring any /en prefix); false = no tab, e.g. /about.
+    const { path } = I18n.splitLocale(useLocation().pathname);
+    const index = tabPaths.indexOf(path.length > 1 ? path.replace(/\/$/, '') : path);
+    const tabIndex = index === -1 ? false : index;
+
     const handleChange = (event, newValue) => {
         changeRoute(newValue);
     };
@@ -107,7 +115,6 @@ const SimpleTabs = ({
 export default compose(
     withStyles(styles),
     withProps({
-        tabIndex,
         changeRoute,
     }),
 )(SimpleTabs);

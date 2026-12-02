@@ -1,4 +1,4 @@
-import { NavLink } from 'libraries/i18n';
+import I18n from 'components/I18n/I18n';
 
-// NavLink already forwards refs, so Material-UI can use it as a `component`.
-export default NavLink;
+// Keeps the current URL's locale (e.g. /en) when linking. Forwards refs for Material-UI.
+export default I18n.NavLink;

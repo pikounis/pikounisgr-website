@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { withStyles } from '@material-ui/core/styles';
 import Menu from '@material-ui/core/Menu';
 import MenuItem from '@material-ui/core/MenuItem';
@@ -10,11 +11,16 @@ import spain from 'assets/flags/spain.svg';
 import france from 'assets/flags/france.svg';
 import arabic from 'assets/flags/arabic.svg';
 import { changeRoute } from 'models/ui';
+import I18n from 'components/I18n/I18n';
 import RefLink from 'components/i18nLink';
 import styles from './styles';
 
 function Languages({ classes }) {
     const [anchorEl, setAnchorEl] = React.useState(null);
+    // Stay on the same page when switching language: /gallery <-> /en/gallery
+    const { path } = I18n.splitLocale(useLocation().pathname);
+    const greekPath = path;
+    const englishPath = path === '/' ? '/en' : `/en${path}`;
 
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
@@ -43,11 +49,9 @@ function Languages({ classes }) {
             >
                 <MenuItem
                     component={RefLink}
-                    to="/"
-                    onClick={() => {
-                        changeRoute('/');
-                        handleClose();
-                    }}
+                    to={greekPath}
+                    ignoreLocale
+                    onClick={handleClose}
                 >
                     <img
                         src={greece}
@@ -58,11 +62,9 @@ function Languages({ classes }) {
                 </MenuItem>
                 <MenuItem
                     component={RefLink}
-                    to="/"
-                    onClick={() => {
-                        changeRoute('/');
-                        handleClose();
-                    }}
+                    to={englishPath}
+                    ignoreLocale
+                    onClick={handleClose}
                 >
                     <img
                         src={uk}
