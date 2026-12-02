@@ -1,4 +1,4 @@
-import shop from 'assets/gallery/22.png';
+import shop from 'assets/gallery/22.jpg';
 
 const styles = (theme) => ({
     container: {

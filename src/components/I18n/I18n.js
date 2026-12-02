@@ -44,6 +44,20 @@ const translations = {
         press2Text: 'Συνέντευξη με τον Παναγιώτη Πικούνη',
         press3Title: 'Ο Ηλίας Μαμαλάκης για τον Πικούνη',
         press3Text: 'Ο γνωστός σεφ ψωνίζει τα ψάρια του από εμάς',
+        yachtIntro: 'Φρέσκο ψάρι και τρόφιμα, παραδομένα απευθείας στο σκάφος σας.',
+        ys1Title: 'Τροφοδοσία στο σκάφος σας',
+        ys2Title: 'Παράδοση όπου κι αν βρίσκεστε',
+        ys3Title: '100% εγγύηση ποιότητας',
+        orderTitle: 'Έτοιμοι για το επόμενο ταξίδι;',
+        orderText: 'Τηλεφωνήστε μας ή στείλτε μας email με την παραγγελία σας ' +
+            'και φροντίζουμε για τα υπόλοιπα.',
+        callUs: 'Καλέστε μας',
+        emailUs: 'Στείλτε email',
+        galleryIntro: 'Μια ματιά στο κατάστημά μας στην Κηφισιά ' +
+            'και στη φρεσκάδα της καθημερινής ψαριάς.',
+        photoOf: ({ n, total }) => `Φωτογραφία ${n} από ${total}`,
+        previous: 'Προηγούμενη',
+        next: 'Επόμενη',
         theNamePikounis: 'Tο όνομα Πικούνης αποτελεί ορόσημο για την αγορά φρέσκου ψαριού,' +
             ' αφού μας εμπιστεύονται τα καλύτερα εστιατόρια και ξενοδοχεία της Αθήνας.' +
             ' Επισκεφθείτε σήμερα κιόλας το κατάστημα μας στην Κηφισιά για να ανακαλύψετε' +
@@ -102,6 +116,26 @@ const translations = {
         press2Text: 'An interview with Panagiotis Pikounis',
         press3Title: 'Ilias Mamalakis on Pikounis',
         press3Text: 'The well-known chef buys his fish from us',
+        yachtIntro: 'Fresh fish and groceries, delivered straight to your boat.',
+        ys1Title: 'Provisioning for your boat',
+        ys2Title: 'Delivered wherever you are',
+        ys3Title: '100% quality guarantee',
+        ys1: 'We serve people who love the sea and the freedom it offers. Place an order and ' +
+            'we will meet you at the nearest point and stock your boat with the products you want.',
+        ys2: 'The beauty of the sea goes hand in hand with peace and calm. Wherever you are, ' +
+            'we will deliver our products to you, so you can carry on enjoying your trip.',
+        ys3: 'We guarantee 100% quality in all our products, following every legal procedure for ' +
+            'trading and handling food, so that we fully satisfy the people who have trusted us ' +
+            'for so many decades.',
+        orderTitle: 'Ready for your next trip?',
+        orderText: 'Call us or email us your order and we will take care of the rest.',
+        callUs: 'Call us',
+        emailUs: 'Send an email',
+        galleryIntro: 'A look inside our shop in Kifisia ' +
+            'and at the freshness of the daily catch.',
+        photoOf: ({ n, total }) => `Photo ${n} of ${total}`,
+        previous: 'Previous',
+        next: 'Next',
         theNamePikounis: 'The name Pikounis is the definition of fresh fish since the best restaurants ' +
             'and hotels of athens prefer us. Visit today our store in Kifisia to discover a unique store ' +
             'and the wide selection of fish, even the rare ones.',

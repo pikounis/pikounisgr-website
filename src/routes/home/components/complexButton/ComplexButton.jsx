@@ -1,9 +1,9 @@
 import { withStyles } from 'libraries/styles';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
-import photo1 from '../../../../assets/yacht.png';
+import photo1 from '../../../../assets/yacht.jpg';
 import photo2 from '../../../../assets/awards/cert2.jpg';
-import photo3 from '../../../../assets/gallery/26.png';
+import photo3 from '../../../../assets/gallery/26.jpg';
 import photo4 from '../../../../assets/news/profile.png';
 import I18n from '../../../../components/I18n/I18n';
 import styles from './styles';
