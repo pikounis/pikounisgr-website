@@ -1,23 +1,116 @@
-const styles = (theme) => ({
-    container: {
-        maxWidth: '85%',
-    },
-    spacer: {
-        paddingTop: 100,
-    },
-    title: {
-        textAlign: 'center',
-        // paddingTop: '1.8em',
-        paddingBottom: '1em',
-    },
-    map: {
-        width: '20em',
-    },
-    phoneDiv: {
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-});
+import { alpha } from '@mui/material/styles';
+
+const styles = (theme) => {
+    const { primary } = theme.palette;
+    const border = `1px solid ${alpha(theme.palette.common.black, 0.08)}`;
+
+    return {
+        content: {
+            // Pull the cards up so they overlap the bottom of the banner.
+            marginTop: theme.spacing(-8),
+            paddingBottom: theme.spacing(8),
+            position: 'relative',
+        },
+        cardList: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: theme.spacing(2),
+            height: '100%',
+        },
+        card: {
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(2),
+            flex: 1,
+            padding: theme.spacing(2.5, 3),
+            borderRadius: 16,
+            border,
+            color: 'inherit',
+            textDecoration: 'none',
+            boxShadow: `0 4px 16px ${alpha(theme.palette.common.black, 0.06)}`,
+            transition: 'transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease',
+        },
+        cardLink: {
+            '&:hover, &:focus-visible': {
+                transform: 'translateY(-2px)',
+                borderColor: alpha(primary.main, 0.5),
+                boxShadow: `0 8px 24px ${alpha(primary.main, 0.18)}`,
+            },
+        },
+        iconCircle: {
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            width: 48,
+            height: 48,
+            borderRadius: '50%',
+            color: primary.main,
+            backgroundColor: alpha(primary.main, 0.1),
+        },
+        cardLabel: {
+            display: 'block',
+            lineHeight: 1.6,
+            color: theme.palette.text.secondary,
+        },
+        cardValue: {
+            fontSize: '1.0625rem',
+            fontWeight: 500,
+        },
+        mapCard: {
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+            borderRadius: 16,
+            border,
+            boxShadow: `0 4px 16px ${alpha(theme.palette.common.black, 0.06)}`,
+        },
+        mapLink: {
+            display: 'block',
+            height: 300,
+            overflow: 'hidden',
+            [theme.breakpoints.down('sm')]: { height: 220 },
+            '&:hover img, &:focus-visible img': { transform: 'scale(1.03)' },
+        },
+        mapImage: {
+            display: 'block',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transition: 'transform 300ms ease',
+        },
+        directions: {
+            padding: theme.spacing(2.5, 3, 3),
+            borderTop: border,
+        },
+        directionsTitle: {
+            marginBottom: theme.spacing(1.5),
+            fontSize: '1rem',
+            fontWeight: 600,
+        },
+        mapButtons: {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: theme.spacing(1.5),
+        },
+        mapButton: {
+            borderRadius: 999,
+            textTransform: 'none',
+            color: theme.palette.text.primary,
+            borderColor: alpha(theme.palette.common.black, 0.15),
+            padding: theme.spacing(0.75, 2),
+            '&:hover': {
+                borderColor: primary.main,
+                backgroundColor: alpha(primary.main, 0.06),
+            },
+        },
+        mapLogo: {
+            width: 22,
+            height: 22,
+            borderRadius: 5,
+        },
+    };
+};
 
 export default styles;

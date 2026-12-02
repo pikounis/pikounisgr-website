@@ -1,50 +1,278 @@
-import shop from 'assets/gallery/22.png';
+import { alpha } from '@mui/material/styles';
+import fishBackground from 'assets/fishbg.jpg';
 
-const styles = (theme) => ({
-    container: {
-        backgroundColor: theme.palette.primary.main,
-        color: theme.palette.primary.contrastText,
-        height: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        textAlign: 'center',
-        justifyContent: 'center',
-    },
-    logo: {
-        marginBottom: theme.spacing(6),
-    },
-    bgphoto: {
-        width: '100%',
-        height: '100%',
-    },
-    photoDiv: {
-        height: '100vh',
-        backgroundImage: `url(${shop})`,
-        // backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-    },
-    logoSize: {
-        height: 200,
-        margin: 'auto',
-        display: 'block',
-        paddingTop: 50,
-    },
-    shopHome: {
-        // '@media screen and (max-width: 1280px)': {
-        '@media screen and (max-width: 1280px)': {
-            display: 'none',
+const NAVY = '#00335e';
+
+const styles = (theme) => {
+    const { primary, common, text } = theme.palette;
+    const border = `1px solid ${alpha(common.black, 0.08)}`;
+    const shadow = `0 4px 16px ${alpha(common.black, 0.06)}`;
+
+    return {
+        hero: {
+            position: 'relative',
+            overflow: 'hidden',
+            color: common.white,
+            background: `linear-gradient(120deg, ${alpha('#001a30', 0.94)} 0%, `
+                + `${alpha(NAVY, 0.88)} 55%, ${alpha('#005a9e', 0.8)} 100%), `
+                + `url(${fishBackground}) center / cover`,
         },
-    },
-    logoHome: {
-        '@media screen and (min-width: 1280px)': {
-            display: 'none',
+        heroInner: {
+            display: 'grid',
+            gridTemplateColumns: '1.1fr 0.9fr',
+            alignItems: 'center',
+            gap: theme.spacing(8),
+            padding: theme.spacing(10, 3, 12),
+            [theme.breakpoints.down('md')]: {
+                gridTemplateColumns: '1fr',
+                gap: theme.spacing(6),
+                padding: theme.spacing(7, 2, 10),
+            },
         },
-    },
-    spacer: {
-        paddingTop: 50,
-        paddingBottom: 50,
-    },
-});
+        heroText: {
+            maxWidth: 580,
+        },
+        eyebrow: {
+            display: 'inline-block',
+            marginBottom: theme.spacing(2.5),
+            padding: theme.spacing(0.75, 1.75),
+            borderRadius: 999,
+            fontSize: '0.875rem',
+            letterSpacing: '0.04em',
+            color: '#bfe3ff',
+            backgroundColor: alpha(common.white, 0.08),
+            border: `1px solid ${alpha(common.white, 0.15)}`,
+        },
+        heroTitle: {
+            fontWeight: 600,
+            lineHeight: 1.1,
+            letterSpacing: '-0.01em',
+            [theme.breakpoints.down('sm')]: { fontSize: '2.5rem' },
+        },
+        heroLead: {
+            marginTop: theme.spacing(2.5),
+            fontSize: '1.1875rem',
+            lineHeight: 1.6,
+            color: alpha(common.white, 0.82),
+        },
+        heroButtons: {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: theme.spacing(1.5),
+            marginTop: theme.spacing(4),
+        },
+        primaryButton: {
+            borderRadius: 999,
+            padding: theme.spacing(1.25, 3),
+            textTransform: 'none',
+            fontSize: '1rem',
+            color: NAVY,
+            backgroundColor: common.white,
+            '&:hover': { backgroundColor: '#e3f2ff' },
+        },
+        secondaryButton: {
+            borderRadius: 999,
+            padding: theme.spacing(1.25, 3),
+            textTransform: 'none',
+            fontSize: '1rem',
+            color: common.white,
+            borderColor: alpha(common.white, 0.45),
+            '&:hover': { borderColor: common.white, backgroundColor: alpha(common.white, 0.08) },
+        },
+        heroMedia: {
+            position: 'relative',
+            justifySelf: 'end',
+            width: '100%',
+            maxWidth: 440,
+            [theme.breakpoints.down('md')]: { justifySelf: 'center' },
+        },
+        heroPhoto: {
+            display: 'block',
+            width: '100%',
+            aspectRatio: '4 / 5',
+            objectFit: 'cover',
+            objectPosition: 'center 60%',
+            borderRadius: 24,
+            boxShadow: `0 30px 60px ${alpha('#000a14', 0.45)}`,
+            [theme.breakpoints.down('md')]: { aspectRatio: '4 / 3' },
+        },
+        ratingBadge: {
+            position: 'absolute',
+            left: theme.spacing(-4),
+            bottom: theme.spacing(4),
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(1.5),
+            maxWidth: 270,
+            padding: theme.spacing(1.5, 2),
+            borderRadius: 16,
+            color: text.primary,
+            backgroundColor: common.white,
+            boxShadow: `0 12px 30px ${alpha('#000a14', 0.3)}`,
+            textDecoration: 'none',
+            transition: 'transform 150ms ease',
+            '&:hover, &:focus-visible': { transform: 'translateY(-2px)' },
+            '& strong': { display: 'block', fontSize: '1.25rem', color: NAVY },
+            '& span': { display: 'block', fontSize: '0.8125rem', color: text.secondary },
+            [theme.breakpoints.down('md')]: { left: theme.spacing(1.5), bottom: theme.spacing(-3) },
+        },
+        ratingIcon: {
+            fontSize: '2.25rem',
+            color: '#fbbc04',
+        },
+        section: {
+            paddingTop: theme.spacing(8),
+            [theme.breakpoints.down('sm')]: { paddingTop: theme.spacing(6) },
+        },
+        stats: {
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: theme.spacing(3),
+            [theme.breakpoints.down('md')]: { gridTemplateColumns: '1fr' },
+        },
+        stat: {
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing(2),
+            padding: theme.spacing(3),
+            borderRadius: 16,
+            border,
+            backgroundColor: common.white,
+            boxShadow: shadow,
+        },
+        iconCircle: {
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            width: 52,
+            height: 52,
+            borderRadius: '50%',
+            color: primary.main,
+            backgroundColor: alpha(primary.main, 0.1),
+        },
+        statTitle: {
+            fontSize: '1.25rem',
+            fontWeight: 600,
+            color: NAVY,
+        },
+        statText: {
+            fontSize: '0.9375rem',
+            color: text.secondary,
+        },
+        about: {
+            display: 'grid',
+            gridTemplateColumns: '320px 1fr',
+            alignItems: 'center',
+            gap: theme.spacing(7),
+            marginTop: theme.spacing(8),
+            [theme.breakpoints.down('md')]: {
+                gridTemplateColumns: '1fr',
+                gap: theme.spacing(4),
+                marginTop: theme.spacing(6),
+            },
+        },
+        ownerFigure: {
+            position: 'relative',
+            margin: 0,
+            [theme.breakpoints.down('md')]: { maxWidth: 320, justifySelf: 'center' },
+        },
+        ownerPhoto: {
+            display: 'block',
+            width: '100%',
+            aspectRatio: '1',
+            objectFit: 'cover',
+            borderRadius: 24,
+            boxShadow: shadow,
+        },
+        ownerCaption: {
+            position: 'absolute',
+            left: theme.spacing(2),
+            bottom: theme.spacing(2),
+            padding: theme.spacing(0.75, 1.5),
+            borderRadius: 999,
+            fontSize: '0.875rem',
+            fontWeight: 500,
+            color: common.white,
+            backgroundColor: alpha(NAVY, 0.85),
+            backdropFilter: 'blur(6px)',
+        },
+        sectionTitle: {
+            marginBottom: theme.spacing(2.5),
+            fontWeight: 500,
+            fontSize: '2rem',
+            [theme.breakpoints.down('sm')]: { fontSize: '1.75rem' },
+        },
+        aboutText: {
+            fontSize: '1.0625rem',
+            lineHeight: 1.8,
+            color: text.secondary,
+        },
+        exploreSection: {
+            paddingTop: theme.spacing(10),
+            paddingBottom: theme.spacing(10),
+            [theme.breakpoints.down('sm')]: {
+                paddingTop: theme.spacing(7),
+                paddingBottom: theme.spacing(7),
+            },
+        },
+        card: {
+            display: 'flex',
+            flexDirection: 'column',
+            height: '100%',
+            overflow: 'hidden',
+            borderRadius: 16,
+            border,
+            color: 'inherit',
+            textDecoration: 'none',
+            backgroundColor: common.white,
+            boxShadow: shadow,
+            transition: 'transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease',
+            '&:hover, &:focus-visible': {
+                transform: 'translateY(-3px)',
+                borderColor: alpha(primary.main, 0.5),
+                boxShadow: `0 10px 28px ${alpha(primary.main, 0.18)}`,
+            },
+            '&:hover img, &:focus-visible img': { transform: 'scale(1.05)' },
+            '&:hover svg, &:focus-visible svg': { transform: 'translateX(4px)' },
+            '&:focus-visible': { outline: `2px solid ${primary.main}`, outlineOffset: 2 },
+        },
+        cardMedia: {
+            display: 'block',
+            aspectRatio: '4 / 3',
+            overflow: 'hidden',
+        },
+        cardImage: {
+            display: 'block',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transition: 'transform 300ms ease',
+        },
+        cardBody: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: theme.spacing(0.75),
+            padding: theme.spacing(2, 2.5, 2.5),
+        },
+        cardTitle: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: theme.spacing(1),
+            fontSize: '1.125rem',
+            fontWeight: 600,
+        },
+        cardArrow: {
+            fontSize: '1.25rem',
+            color: primary.main,
+            transition: 'transform 150ms ease',
+        },
+        cardText: {
+            fontSize: '0.9375rem',
+            color: text.secondary,
+        },
+    };
+};
 
 export default styles;
