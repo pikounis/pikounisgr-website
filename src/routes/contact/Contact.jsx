@@ -9,7 +9,7 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { withStyles } from 'libraries/styles';
 import I18n from 'components/I18n/I18n';
-import heroImage from 'assets/fishbg.jpg';
+import PageHero from 'components/pageHero';
 import mapImage from 'assets/maps/map.png';
 import googleMapsLogo from 'assets/maps/gmaps.png';
 import appleMapsLogo from 'assets/maps/apple_maps.png';
@@ -91,17 +91,7 @@ const DetailCard = ({
 
 const Contact = ({ classes }) => (
     <div className={classes.page}>
-        <header
-            className={classes.hero}
-            style={{ backgroundImage: `url(${heroImage})` }}
-        >
-            <Typography variant="h3" component="h1" className={classes.heroTitle}>
-                <I18n t="contact" />
-            </Typography>
-            <Typography className={classes.heroText}>
-                <I18n t="contactIntro" />
-            </Typography>
-        </header>
+        <PageHero title="contact" intro="contactIntro" />
 
         <Container maxWidth="lg" className={classes.content}>
             <Grid container spacing={3}>
