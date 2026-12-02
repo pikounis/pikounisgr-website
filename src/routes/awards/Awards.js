@@ -1,11 +1,11 @@
 /* eslint-disable */
 
 import styles from './styles';
-import { withStyles } from '@material-ui/core/styles';
+import { withStyles } from 'libraries/styles';
 import MediaCard from './components/mediaCard';
-import Typography from '@material-ui/core/Typography';
+import Typography from '@mui/material/Typography';
 import I18n from '../../components/I18n/I18n';
-import Container from '@material-ui/core/Container';
+import Container from '@mui/material/Container';
 
 const Awards = ({ classes }) => (
     <Container>

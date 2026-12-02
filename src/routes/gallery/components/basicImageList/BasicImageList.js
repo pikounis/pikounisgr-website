@@ -1,8 +1,8 @@
 /* eslint-disable */
 
-import { withStyles } from '@material-ui/core/styles';
-import ImageList from '@material-ui/core/ImageList';
-import ImageListItem from '@material-ui/core/ImageListItem';
+import { withStyles } from 'libraries/styles';
+import ImageList from '@mui/material/ImageList';
+import ImageListItem from '@mui/material/ImageListItem';
 
 import img3 from 'assets/gallery/03.png';
 import img4 from 'assets/gallery/04.png';
@@ -135,6 +135,9 @@ const BasicImageList = ({ classes }) => (
                     cols={item.cols || 1}
                 >
                     <img
+                        // Fill each tile with a centred crop, like MUI v4's GridList did.
+                        // Inline so it beats ImageListItem's own img styles.
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         src={item.img}
                         alt={item.title}
                     />

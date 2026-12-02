@@ -1,6 +1,6 @@
-import Typography from '@material-ui/core/Typography';
-import { withStyles } from '@material-ui/core/styles';
-import Container from '@material-ui/core/Container';
+import Typography from '@mui/material/Typography';
+import { withStyles } from 'libraries/styles';
+import Container from '@mui/material/Container';
 import I18n from 'components/I18n/I18n';
 import ComplexButton from './components/complexButton';
 import pikLogo from '../../assets/logo1112.png';

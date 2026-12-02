@@ -1,4 +1,5 @@
-const styles = (theme) => ({
+// `classes` (from tss-react) replaces v4's `$ruleName` references.
+const styles = (theme, props, classes) => ({
     root: {
         display: 'flex',
         flexWrap: 'wrap',
@@ -8,19 +9,19 @@ const styles = (theme) => ({
     image: {
         position: 'relative',
         height: 300,
-        [theme.breakpoints.down('xs')]: {
+        [theme.breakpoints.down('sm')]: {
             width: '100% !important', // Overrides inline-style
             height: 100,
         },
-        '&:hover, &$focusVisible': {
+        [`&:hover, &.${classes.focusVisible}`]: {
             zIndex: 1,
-            '& $imageBackdrop': {
+            [`& .${classes.imageBackdrop}`]: {
                 opacity: 0.15,
             },
-            '& $imageMarked': {
+            [`& .${classes.imageMarked}`]: {
                 opacity: 0,
             },
-            '& $imageTitle': {
+            [`& .${classes.imageTitle}`]: {
                 border: '4px solid currentColor',
             },
         },
@@ -58,7 +59,7 @@ const styles = (theme) => ({
     },
     imageTitle: {
         position: 'relative',
-        padding: `${theme.spacing(2)}px ${theme.spacing(4)}px ${theme.spacing(1) + 6}px`,
+        padding: `${theme.spacing(2)} ${theme.spacing(4)} calc(${theme.spacing(1)} + 6px)`,
     },
     imageMarked: {
         height: 3,

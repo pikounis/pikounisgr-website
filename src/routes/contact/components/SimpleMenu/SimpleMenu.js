@@ -1,10 +1,10 @@
 import React from 'react';
-// import Button from '@material-ui/core/Button';
-import { withStyles } from '@material-ui/core/styles';
-import Menu from '@material-ui/core/Menu';
-import MenuItem from '@material-ui/core/MenuItem';
-import LocationOnIcon from '@material-ui/icons/LocationOn';
-import IconButton from '@material-ui/core/IconButton';
+// import Button from '@mui/material/Button';
+import { withStyles } from 'libraries/styles';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import IconButton from '@mui/material/IconButton';
 import styles from './styles';
 import googleMaps from '../../../../assets/maps/gmaps.png';
 import appleMaps from '../../../../assets/maps/apple_maps.png';

@@ -1,16 +1,18 @@
-import Paper from '@material-ui/core/Paper';
-import Grid from '@material-ui/core/Grid';
-import withWidth, { isWidthDown } from '@material-ui/core/withWidth';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 const GraphicBox = ({
-    width,
     rtl,
     graphic,
     paperProps,
     gridProps,
     children,
 }) => {
-    const isMobile = isWidthDown('sm', width);
+    const theme = useTheme();
+    // Same as v4's isWidthDown('sm', width), which included `sm` itself.
+    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
     return isMobile ? (
         <div>
@@ -25,16 +27,16 @@ const GraphicBox = ({
             direction={rtl ? 'row-reverse' : 'row'}
             {...gridProps}
         >
-            <Grid md={8} item {...gridProps}>
+            <Grid size={{ md: 8 }} {...gridProps}>
                 <Paper {...paperProps}>
                     { children }
                 </Paper>
             </Grid>
-            <Grid md={4} item {...gridProps}>
+            <Grid size={{ md: 4 }} {...gridProps}>
                 { graphic }
             </Grid>
         </Grid>
     );
 };
 
-export default withWidth()(GraphicBox);
+export default GraphicBox;

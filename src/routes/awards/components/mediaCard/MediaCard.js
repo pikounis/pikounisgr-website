@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
-import { withStyles } from '@material-ui/core/styles';
-import Card from '@material-ui/core/Card';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardMedia from '@material-ui/core/CardMedia';
-import Grid from '@material-ui/core/Grid';
+import { withStyles } from 'libraries/styles';
+import Card from '@mui/material/Card';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardMedia from '@mui/material/CardMedia';
+import Grid from '@mui/material/Grid';
 import cert1 from '../../../../assets/awards/cert1.png';
 import cert2 from '../../../../assets/awards/cert2.png';
 import cert3 from '../../../../assets/awards/cert3.png';
@@ -27,11 +27,9 @@ const MediaCard = ({ classes }) => {
                 container
                 spacing={10}
                 direction="row"
-                justify="space-evenly"
-                alignItems="stretch"
-                style={{ paddingTop: 20 }}
+                sx={{ justifyContent: 'space-evenly', alignItems: 'stretch', paddingTop: '20px' }}
             >
-                <Grid item onClick={() => setOpenDialog({ open: true, img: cert1 })}>
+                <Grid onClick={() => setOpenDialog({ open: true, img: cert1 })}>
                     <Card className={classes.root}>
                         <CardActionArea>
                             <CardMedia
@@ -42,7 +40,7 @@ const MediaCard = ({ classes }) => {
                         </CardActionArea>
                     </Card>
                 </Grid>
-                <Grid item onClick={() => setOpenDialog({ open: true, img: cert2 })}>
+                <Grid onClick={() => setOpenDialog({ open: true, img: cert2 })}>
                     <Card
                         className={classes.root}
                     >
@@ -55,7 +53,7 @@ const MediaCard = ({ classes }) => {
                         </CardActionArea>
                     </Card>
                 </Grid>
-                <Grid item onClick={() => setOpenDialog({ open: true, img: cert3 })}>
+                <Grid onClick={() => setOpenDialog({ open: true, img: cert3 })}>
                     <Card className={classes.root}>
                         <CardActionArea>
                             <CardMedia
@@ -66,7 +64,7 @@ const MediaCard = ({ classes }) => {
                         </CardActionArea>
                     </Card>
                 </Grid>
-                <Grid item onClick={() => setOpenDialog({ open: true, img: news1 })}>
+                <Grid onClick={() => setOpenDialog({ open: true, img: news1 })}>
                     <Card className={classes.root}>
                         <CardActionArea>
                             <CardMedia
@@ -77,7 +75,7 @@ const MediaCard = ({ classes }) => {
                         </CardActionArea>
                     </Card>
                 </Grid>
-                <Grid item onClick={() => setOpenDialog({ open: true, img: news2 })}>
+                <Grid onClick={() => setOpenDialog({ open: true, img: news2 })}>
                     <Card className={classes.root}>
                         <CardActionArea>
                             <CardMedia
@@ -88,7 +86,7 @@ const MediaCard = ({ classes }) => {
                         </CardActionArea>
                     </Card>
                 </Grid>
-                <Grid item onClick={() => setOpenDialog({ open: true, img: news3 })}>
+                <Grid onClick={() => setOpenDialog({ open: true, img: news3 })}>
                     <Card className={classes.root}>
                         <CardActionArea>
                             <CardMedia

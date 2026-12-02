@@ -1,10 +1,10 @@
 import React from 'react';
 import { useLocation } from 'react-router';
-import { withStyles } from '@material-ui/core/styles';
-import Menu from '@material-ui/core/Menu';
-import MenuItem from '@material-ui/core/MenuItem';
-import LanguageIcon from '@material-ui/icons/Language';
-import IconButton from '@material-ui/core/IconButton';
+import { withStyles } from 'libraries/styles';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import LanguageIcon from '@mui/icons-material/Language';
+import IconButton from '@mui/material/IconButton';
 import greece from 'assets/flags/greece.svg';
 import uk from 'assets/flags/uk.svg';
 import spain from 'assets/flags/spain.svg';

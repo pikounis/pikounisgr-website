@@ -1,8 +1,8 @@
 import React from 'react';
-import { makeStyles, withStyles } from '@material-ui/core/styles';
-import ButtonBase from '@material-ui/core/ButtonBase';
-import Typography from '@material-ui/core/Typography';
-import MenuItem from '@material-ui/core/MenuItem';
+import { withStyles } from 'libraries/styles';
+import ButtonBase from '@mui/material/ButtonBase';
+import Typography from '@mui/material/Typography';
+import MenuItem from '@mui/material/MenuItem';
 import photo1 from '../../../../assets/yacht.png';
 import photo2 from '../../../../assets/awards/cert2.png';
 import photo3 from '../../../../assets/gallery/26.png';

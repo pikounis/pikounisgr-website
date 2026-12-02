@@ -1,10 +1,10 @@
 import { compose } from 'redux';
 import { useLocation } from 'react-router';
-import { withStyles } from '@material-ui/core/styles';
-import Tabs from '@material-ui/core/Tabs';
-import Tab from '@material-ui/core/Tab';
-import Typography from '@material-ui/core/Typography';
-import Box from '@material-ui/core/Box';
+import { withStyles } from 'libraries/styles';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 import { changeRoute } from 'models/ui';
 import I18n from 'components/I18n/I18n';
 import { withProps } from 'libraries/components';

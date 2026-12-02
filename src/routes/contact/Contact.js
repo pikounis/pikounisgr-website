@@ -1,18 +1,18 @@
 /* eslint-disable */
 
 import React from 'react';
-import Typography from '@material-ui/core/Typography';
+import Typography from '@mui/material/Typography';
 import I18n from '../../components/I18n/I18n';
-import Container from '@material-ui/core/Container';
-import Grid from '@material-ui/core/Grid';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
 import styles from './styles';
-import { withStyles } from '@material-ui/core/styles';
+import { withStyles } from 'libraries/styles';
 import map from '../../assets/maps/map.png';
-import IconButton from '@material-ui/core/IconButton';
-import PhoneIcon from '@material-ui/icons/Phone';
-import EmailIcon from '@material-ui/icons/Email';
-import AccessTimeIcon from '@material-ui/icons/AccessTime';
-import LocationOnIcon from '@material-ui/icons/LocationOn';
+import IconButton from '@mui/material/IconButton';
+import PhoneIcon from '@mui/icons-material/Phone';
+import EmailIcon from '@mui/icons-material/Email';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 import fishbg from '../../assets/fishbg.png';
 import SimpleMenu from './components/SimpleMenu/SimpleMenu';
 // import { spacing } from '@material-ui/system';

@@ -1,8 +1,8 @@
 /* eslint-disable */
 
-import Typography from '@material-ui/core/Typography';
-import Container from '@material-ui/core/Container';
-import { withStyles } from '@material-ui/core/styles';
+import Typography from '@mui/material/Typography';
+import Container from '@mui/material/Container';
+import { withStyles } from 'libraries/styles';
 import BasicImageList from './components/basicImageList';
 import styles from './styles';
 import I18n from '../../components/I18n/I18n';

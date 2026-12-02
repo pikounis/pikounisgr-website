@@ -1,11 +1,11 @@
 /* eslint-disable */
 
 import styles from './styles';
-import { withStyles } from '@material-ui/core/styles';
-import Typography from '@material-ui/core/Typography';
+import { withStyles } from 'libraries/styles';
+import Typography from '@mui/material/Typography';
 import { GraphicBox } from 'components';
 import I18n from '../../components/I18n/I18n';
-import Container from '@material-ui/core/Container';
+import Container from '@mui/material/Container';
 import photo1 from '../../assets/yachtSupplies/photo01.png';
 import photo2 from '../../assets/yachtSupplies/van_yacht.png';
 import photo3 from '../../assets/yachtSupplies/quality_guarantee.png';

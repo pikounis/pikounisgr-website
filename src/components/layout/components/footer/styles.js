@@ -30,6 +30,8 @@ const styles = (theme) => ({
         flexGrow: 1,
     },
     container: {
+        // MUI v4 Grid containers were width: 100%; v5+ Grid isn't, and this sits in a flex Toolbar.
+        width: '100%',
         // backgroundColor: '#f3f3f3',
         // padding: '16px',
         // flexGrow: 1,
