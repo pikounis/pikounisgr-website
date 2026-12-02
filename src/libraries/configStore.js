@@ -1,19 +1,15 @@
-import { createStore, compose, applyMiddleware } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 
-const configStore = (rootReducer, initialState, middlewares) => {
-    const composeEnhancers = typeof window === 'object' && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
-        ? window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__({
-            // Specify extension’s options like name,
-            // actionsBlacklist, actionsCreators, serialize...
-        })
-        : compose;
-
-    const enhancer = composeEnhancers(
-        applyMiddleware(...middlewares),
-        // other store enhancers if any
-    );
-
-    return createStore(rootReducer, initialState, enhancer);
-};
+// Redux Toolkit's configureStore (Redux 5 deprecates createStore). It sets up the Redux
+// DevTools extension itself. Thunks are off and the serializability check is disabled
+// because notification actions can carry callbacks; the old store had neither.
+const configStore = (rootReducer, initialState, middlewares) => configureStore({
+    reducer: rootReducer,
+    preloadedState: initialState,
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware({
+        thunk: false,
+        serializableCheck: false,
+    }).concat(middlewares),
+});
 
 export default configStore;

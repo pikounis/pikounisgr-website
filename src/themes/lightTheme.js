@@ -1,6 +1,8 @@
 import { createTheme } from '@mui/material/styles';
 
-const breakpointValues = { xs: 0, sm: 600, md: 960, lg: 1280, xl: 1920 };
+const breakpointValues = {
+    xs: 0, sm: 600, md: 960, lg: 1280, xl: 1920,
+};
 
 const lightTheme = createTheme({
     // MUI v4 breakpoint values (v5+ changed them), so layouts and the mobile switch stay the same.

@@ -43,7 +43,6 @@ const useProps = (propsCreators = EMPTY_OBJ) => {
 
     const actionProps = useMemo(
         () => bindActionCreators(actionPropsCreators, dispatch),
-        // eslint-disable-next-line
         [],
     );
 

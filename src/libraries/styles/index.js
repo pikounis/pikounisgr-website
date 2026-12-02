@@ -4,4 +4,3 @@
 import { withStyles as tssWithStyles } from 'tss-react/mui';
 
 export const withStyles = (styles) => (Component) => tssWithStyles(Component, styles);
-

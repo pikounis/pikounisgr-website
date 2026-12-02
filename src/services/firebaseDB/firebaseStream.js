@@ -1,27 +1,27 @@
 import { Observable } from 'rxjs';
+import { collection, doc, onSnapshot } from 'firebase/firestore';
 
 import { db } from './firebase';
 
-const Collection$ = (collectionPath) => new Observable((observer) => db
-    .collection(collectionPath)
-    .onSnapshot(
-        (querySnapshot) => {
-            querySnapshot.forEach((doc) => {
-                observer.next(doc.data());
-            });
-        },
-        (error) => observer.error(error),
-        () => observer.complete(),
-    ));
+// Each Observable returns Firestore's unsubscribe function as its teardown.
+const Collection$ = (collectionPath) => new Observable((observer) => onSnapshot(
+    collection(db, collectionPath),
+    (querySnapshot) => {
+        querySnapshot.forEach((snapshot) => {
+            observer.next(snapshot.data());
+        });
+    },
+    (error) => observer.error(error),
+    () => observer.complete(),
+));
 
-const Document$ = (collectionPath, documentPath) => new Observable((observer) => db
-    .collection(collectionPath).doc(documentPath)
-    .onSnapshot(
-        (doc) => {
-            observer.next(doc.data());
-        },
-        (error) => observer.error(error),
-        () => observer.complete(),
-    ));
+const Document$ = (collectionPath, documentPath) => new Observable((observer) => onSnapshot(
+    doc(db, collectionPath, documentPath),
+    (snapshot) => {
+        observer.next(snapshot.data());
+    },
+    (error) => observer.error(error),
+    () => observer.complete(),
+));
 
 export { Collection$, Document$ };

@@ -19,10 +19,6 @@ function TabPanel(props) {
         ...other
     } = props;
 
-    const handleClose = () => {
-        setAnchorEl(null);
-    };
-
     return (
         <div
             role="tabpanel"

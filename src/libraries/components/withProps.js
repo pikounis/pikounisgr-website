@@ -1,4 +1,3 @@
-/* eslint-disable react/display-name */
 import { memo } from 'react';
 import useProps from './useProps';
 

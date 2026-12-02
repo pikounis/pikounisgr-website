@@ -12,7 +12,7 @@ import {
     useLocation,
 } from 'react-router';
 
-const hasKey = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+const hasKey = (obj, key) => Object.hasOwn(obj, key);
 
 const dig = (obj, keys) => keys.reduce(
     (acc, key) => (acc && typeof acc === 'object' && hasKey(acc, key) ? acc[key] : null),
@@ -24,7 +24,9 @@ const prefixPath = (to, locale) => (to[0] === '/' ? `/${locale}${to}` : `${local
 const localize = (to, locale) => {
     if (!locale) return to;
     if (typeof to === 'string') return prefixPath(to, locale);
-    if (to && typeof to.pathname === 'string') return { ...to, pathname: prefixPath(to.pathname, locale) };
+    if (to && typeof to.pathname === 'string') {
+        return { ...to, pathname: prefixPath(to.pathname, locale) };
+    }
     return to;
 };
 
