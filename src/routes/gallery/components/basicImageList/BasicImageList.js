@@ -13,14 +13,12 @@ import img8 from 'assets/gallery/08.png';
 import img9 from 'assets/gallery/09.png';
 import img10 from 'assets/gallery/10.png';
 import img11 from 'assets/gallery/11.png';
-import img14 from 'assets/gallery/14.png';
 import img15 from 'assets/gallery/15.png';
 import img16 from 'assets/gallery/16.png';
 import img17 from 'assets/gallery/17.png';
 import img18 from 'assets/gallery/18.png';
 import img19 from 'assets/gallery/19.png';
 import img20 from 'assets/gallery/20.png';
-import img21 from 'assets/gallery/21.png';
 import img23 from 'assets/gallery/23.png';
 
 import styles from './styles';
@@ -81,12 +79,6 @@ const itemData = [
         cols: 2,
     },
     {
-        img: img14,
-        title: 'Image',
-        author: 'author',
-        cols: 1,
-    },
-    {
         img: img11,
         title: 'Image',
         author: 'author',
@@ -118,12 +110,6 @@ const itemData = [
     },
     {
         img: img18,
-        title: 'Image',
-        author: 'author',
-        cols: 2,
-    },
-    {
-        img: img21,
         title: 'Image',
         author: 'author',
         cols: 1,
