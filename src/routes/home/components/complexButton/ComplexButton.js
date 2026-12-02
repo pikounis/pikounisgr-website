@@ -2,7 +2,6 @@ import React from 'react';
 import { makeStyles, withStyles } from '@material-ui/core/styles';
 import ButtonBase from '@material-ui/core/ButtonBase';
 import Typography from '@material-ui/core/Typography';
-import { Link } from 'react-router';
 import MenuItem from '@material-ui/core/MenuItem';
 import photo1 from '../../../../assets/yacht.png';
 import photo2 from '../../../../assets/awards/cert2.png';
@@ -50,7 +49,7 @@ const ComplexButton = ({ classes }) => (
                 style={{
                     width: image.width,
                 }}
-                component={Link}
+                component={I18n.Link}
                 to={image.link}
                 onClick={() => {
                     changeRoute('/yacht-supplies');

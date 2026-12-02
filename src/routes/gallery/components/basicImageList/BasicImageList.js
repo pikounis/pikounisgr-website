@@ -142,9 +142,10 @@ const BasicImageList = ({ classes }) => (
             rowHeight={350}
             cols={3}
         >
-            {itemData.map((item) => (
+            {itemData.map((item, index) => (
                 <ImageListItem
-                    key={item.img}
+                    // Some gallery files are identical (same hashed URL), so include the position.
+                    key={`${index}-${item.img}`}
                     cols={item.cols || 1}
                 >
                     <img
