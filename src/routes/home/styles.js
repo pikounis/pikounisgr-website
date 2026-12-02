@@ -109,13 +109,16 @@ const styles = (theme) => {
             color: text.primary,
             backgroundColor: common.white,
             boxShadow: `0 12px 30px ${alpha('#000a14', 0.3)}`,
+            textDecoration: 'none',
+            transition: 'transform 150ms ease',
+            '&:hover, &:focus-visible': { transform: 'translateY(-2px)' },
             '& strong': { display: 'block', fontSize: '1.25rem', color: NAVY },
             '& span': { display: 'block', fontSize: '0.8125rem', color: text.secondary },
             [theme.breakpoints.down('md')]: { left: theme.spacing(1.5), bottom: theme.spacing(-3) },
         },
         ratingIcon: {
             fontSize: '2.25rem',
-            color: '#d4a017',
+            color: '#fbbc04',
         },
         section: {
             paddingTop: theme.spacing(8),

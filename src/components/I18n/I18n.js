@@ -59,6 +59,7 @@ const translations = {
         previous: 'Προηγούμενη',
         next: 'Επόμενη',
         menu: 'Μενού',
+        googleRating: 'Βαθμολογία στο Google',
         heroEyebrow: 'Ιχθυοπωλείο στην Κηφισιά · από το 1929',
         heroTitle: 'Φρέσκο ψάρι, κάθε μέρα.',
         heroText: 'Μεγάλη ποικιλία σε ψάρια, θαλασσινά και οστρακοειδή, ' +
@@ -155,6 +156,7 @@ const translations = {
         previous: 'Previous',
         next: 'Next',
         menu: 'Menu',
+        googleRating: 'Rating on Google',
         heroEyebrow: 'Fish shop in Kifisia · since 1929',
         heroTitle: 'Fresh fish, every day.',
         heroText: 'A wide variety of fish, seafood and shellfish, even the rarest kinds, ' +

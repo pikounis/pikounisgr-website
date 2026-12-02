@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 import PhoneIcon from '@mui/icons-material/Phone';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import StarIcon from '@mui/icons-material/Star';
 import HistoryIcon from '@mui/icons-material/History';
 import SailingIcon from '@mui/icons-material/Sailing';
 import { withStyles } from 'libraries/styles';
@@ -16,6 +17,9 @@ import galleryPhoto from 'assets/gallery/26.jpg';
 import awardsPhoto from 'assets/awards/cert2.jpg';
 import shopPhoto from 'assets/gallery/22.jpg';
 import styles from './styles';
+
+// Google Maps listing for Pikounis, where the reviews are.
+const GOOGLE_REVIEWS_URL = 'https://goo.gl/maps/LoCPQQCewioNfxKx8';
 
 const stats = [
     { icon: HistoryIcon, title: 'statSince', text: 'statSinceText' },
@@ -75,15 +79,20 @@ const Home = ({ classes }) => (
                 </div>
                 <div className={classes.heroMedia}>
                     <img src={heroPhoto} alt="" className={classes.heroPhoto} />
-                    <div className={classes.ratingBadge}>
-                        <EmojiEventsIcon className={classes.ratingIcon} />
-                        <div>
-                            <strong>8.0/10</strong>
+                    <a
+                        href={GOOGLE_REVIEWS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={classes.ratingBadge}
+                    >
+                        <StarIcon className={classes.ratingIcon} />
+                        <span>
+                            <strong>4.6 / 5</strong>
                             <span>
-                                <I18n t="statRatingText" />
+                                <I18n t="googleRating" />
                             </span>
-                        </div>
-                    </div>
+                        </span>
+                    </a>
                 </div>
             </Container>
         </section>
