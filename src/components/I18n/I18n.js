@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { createI18n } from 'react-router-i18n';
+import { createI18n } from 'libraries/i18n';
 
 // Array of supported locales
 // The first in the array is treated as the default locale

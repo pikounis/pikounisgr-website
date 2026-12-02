@@ -1,8 +1,4 @@
-import { forwardRef } from 'react';
-import { NavLink } from 'react-router-i18n';
+import { NavLink } from 'libraries/i18n';
 
-const RefLink = forwardRef(
-    (props, ref) => <NavLink {...props} ref={ref} />
-);
-
-export default RefLink;
+// NavLink already forwards refs, so Material-UI can use it as a `component`.
+export default NavLink;

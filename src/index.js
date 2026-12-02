@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import CssBaseline from '@material-ui/core/CssBaseline';
 
 import Providers from 'providers';
@@ -8,7 +8,7 @@ import { lightTheme } from 'themes';
 
 import * as serviceWorker from './serviceWorker';
 
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
     <StrictMode>
         <Providers
             options={{ appName: '' }}
@@ -19,7 +19,6 @@ ReactDOM.render(
             <App />
         </Providers>
     </StrictMode>,
-    document.getElementById('root'),
 );
 
 // If you want your app to work offline and load faster, you can change
