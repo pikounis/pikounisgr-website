@@ -24,6 +24,9 @@ const translations = {
         openingHours: 'Ωράριο',
         directions: 'Οδηγίες',
         findUs: 'Πώς θα μας βρείτε',
+        footerTagline: 'Φρέσκο ψάρι και τροφοδοσίες σκαφών από το 1929.',
+        followUs: 'Ακολουθήστε μας',
+        allRightsReserved: 'Με επιφύλαξη παντός δικαιώματος.',
         theNamePikounis: 'Tο όνομα Πικούνης αποτελεί ορόσημο για την αγορά φρέσκου ψαριού,' +
             ' αφού μας εμπιστεύονται τα καλύτερα εστιατόρια και ξενοδοχεία της Αθήνας.' +
             ' Επισκεφθείτε σήμερα κιόλας το κατάστημα μας στην Κηφισιά για να ανακαλύψετε' +
@@ -62,6 +65,9 @@ const translations = {
         openingHours: 'Opening hours',
         directions: 'Directions',
         findUs: 'How to find us',
+        footerTagline: 'Fresh fish and yacht supplies since 1929.',
+        followUs: 'Follow us',
+        allRightsReserved: 'All rights reserved.',
         theNamePikounis: 'The name Pikounis is the definition of fresh fish since the best restaurants ' +
             'and hotels of athens prefer us. Visit today our store in Kifisia to discover a unique store ' +
             'and the wide selection of fish, even the rare ones.',
