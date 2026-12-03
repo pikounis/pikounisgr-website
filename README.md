@@ -28,3 +28,11 @@ yarn install
 - `src/libraries/` – small local helpers (i18n links, `withStyles`)
 - `src/themes/` – MUI theme
 - `public/` – files served as-is (favicons, robots.txt)
+
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages
+(`.github/workflows/deploy.yml`). The workflow sets the right base path
+automatically: `/pikounisgr-website/` on github.io, `/` on a custom domain.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.

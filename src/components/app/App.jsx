@@ -20,7 +20,7 @@ const prefixes = ['', ...I18n.locales.map((locale) => `/${locale}`)];
 
 const App = () => (
     <div className="App">
-        <Router>
+        <Router basename={import.meta.env.BASE_URL}>
             <ButtonAppBar>
                 <Routes>
                     {prefixes.map((prefix) => pages.map(({ path, Component }) => (
