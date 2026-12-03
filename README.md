@@ -32,7 +32,7 @@ yarn install
 ## Deployment
 
 Every push to `main` builds the site and publishes it to GitHub Pages
-(`.github/workflows/deploy.yml`). The workflow sets the right base path
-automatically: `/pikounisgr-website/` on github.io, `/` on a custom domain.
+(`.github/workflows/deploy.yml`), served at https://pikounis.gr (custom domain
+set in Settings → Pages). The build assumes the site is at the domain root.
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.

@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react';
 
 const src = (dir) => fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
 
-// The URL path the site is served from: '/' locally and on a custom domain,
-// '/pikounisgr-website/' on GitHub Pages (the deploy workflow sets BASE_PATH).
+// The URL path the site is served from. '/' by default (local dev and pikounis.gr);
+// set BASE_PATH=/pikounisgr-website to build for pikounis.github.io/pikounisgr-website/.
 const base = `${(process.env.BASE_PATH || '').replace(/\/$/, '')}/`;
 
 export default defineConfig({
