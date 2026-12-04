@@ -15,9 +15,10 @@ import styles from './styles';
 
 const PHONE_HREF = 'tel:+302108011311';
 const SKELETONS = 8;
+const COLUMNS = { xs: 6, sm: 4, md: 3 };
 
-// The fish in the shop today (one list, each once).
-// Names are as the shop calls them, in Greek on both languages.
+// The fish in the shop today (one list, each once), each with its photo when
+// the shop has one. Names are as the shop calls them, in Greek on both languages.
 const Today = ({ classes }) => {
     // { status: 'loading' | 'ready' | 'error', fish }
     const [state, setState] = useState({ status: 'loading', fish: [] });
@@ -46,7 +47,7 @@ const Today = ({ classes }) => {
         <div>
             <PageHero title="today" intro="todayIntro" />
 
-            <Container maxWidth="md" className={classes.content}>
+            <Container maxWidth="lg" className={classes.content}>
                 <section className={classes.section} aria-busy={status === 'loading'}>
                     <div className={classes.sectionHeader}>
                         <span className={classes.sectionIcon}>
@@ -58,14 +59,10 @@ const Today = ({ classes }) => {
                     </div>
 
                     {status === 'loading' && (
-                        <Grid container spacing={1.5}>
+                        <Grid container spacing={2.5}>
                             {Array.from({ length: SKELETONS }, (_, i) => (
-                                <Grid key={i} size={{ xs: 6, sm: 4, md: 3 }}>
-                                    <Skeleton
-                                        variant="rounded"
-                                        height={52}
-                                        className={classes.skeleton}
-                                    />
+                                <Grid key={i} size={COLUMNS}>
+                                    <Skeleton variant="rounded" className={classes.skeleton} />
                                 </Grid>
                             ))}
                         </Grid>
@@ -93,12 +90,27 @@ const Today = ({ classes }) => {
                     )}
 
                     {status === 'ready' && fish.length > 0 && (
-                        <Grid component="ul" container spacing={1.5} className={classes.list}>
-                            {fish.map((name) => (
-                                <Grid component="li" key={name} size={{ xs: 6, sm: 4, md: 3 }}>
-                                    <span className={classes.fish} lang="el">
-                                        {name}
-                                    </span>
+                        <Grid component="ul" container spacing={2.5} className={classes.list}>
+                            {fish.map(({ name, photo }) => (
+                                <Grid component="li" key={name} size={COLUMNS}>
+                                    <figure className={classes.card}>
+                                        <span className={classes.thumb}>
+                                            {photo ? (
+                                                <img
+                                                    src={photo}
+                                                    alt={name}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className={classes.img}
+                                                />
+                                            ) : (
+                                                <SetMealIcon className={classes.placeholder} />
+                                            )}
+                                        </span>
+                                        <figcaption className={classes.name} lang="el">
+                                            {name}
+                                        </figcaption>
+                                    </figure>
                                 </Grid>
                             ))}
                         </Grid>

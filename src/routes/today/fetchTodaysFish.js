@@ -1,13 +1,28 @@
 // The fish in the shop today, by the name customers know them by. The shop's
-// app (onefish) serves just the list of names, e.g. ["Γαρίδα","Λαυράκι"],
-// from a small function; staff choose there which fish may show.
+// app (onefish) serves the list from a small function, e.g.
+// [{ "name": "Γαρίδα", "photo": "<id>" }, { "name": "Λαυράκι" }], and each
+// fish's photo at <function>/photo/<id>. Staff choose there which fish show.
 // VITE_FISH_URL=<test function URL> yarn start  → read the app's test project
 const PROD_URL = 'https://todaysfish-u7ctkth6rq-uc.a.run.app';
 export const FISH_URL = import.meta.env.VITE_FISH_URL || PROD_URL;
 
-/** Keeps only non-empty strings. */
+const PHOTO_ID = /^[A-Za-z0-9]{1,64}$/;
+
+/**
+ * [{ name, photo }] → [{ name, photo: URL or null }]. Also reads the older
+ * answer, a plain list of names.
+ *
+ * @returns {{ name: string, photo: string | null }[]}
+ */
 export const parseTodaysFish = (json) => (Array.isArray(json) ? json : [])
-    .filter((name) => typeof name === 'string' && name.trim());
+    .map((item) => (typeof item === 'string' ? { name: item } : item))
+    .filter((item) => typeof item?.name === 'string' && item.name.trim())
+    .map(({ name, photo }) => ({
+        name,
+        photo: typeof photo === 'string' && PHOTO_ID.test(photo)
+            ? `${FISH_URL}/photo/${photo}`
+            : null,
+    }));
 
 /** Throws when the list can't be loaded. */
 export const fetchTodaysFish = async ({ signal } = {}) => {
