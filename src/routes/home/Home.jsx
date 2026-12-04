@@ -59,7 +59,7 @@ const Home = ({ classes }) => (
                     <div className={classes.heroButtons}>
                         <Button
                             component={I18n.Link}
-                            to="/gallery"
+                            to="/today"
                             variant="contained"
                             endIcon={<ArrowForwardIcon />}
                             className={classes.primaryButton}
