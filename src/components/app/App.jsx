@@ -1,12 +1,13 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import {
-    Home, About, YachtSupplies, Gallery, Awards, Contact,
+    Home, About, YachtSupplies, Gallery, Awards, Contact, Today,
 } from 'routes';
 import ButtonAppBar from 'components/layout';
 import I18n from 'components/I18n/I18n';
 
 const pages = [
     { path: '', Component: Home },
+    { path: 'today', Component: Today },
     { path: 'about', Component: About },
     { path: 'yacht-supplies', Component: YachtSupplies },
     { path: 'gallery', Component: Gallery },

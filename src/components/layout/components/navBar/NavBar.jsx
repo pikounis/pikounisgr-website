@@ -18,6 +18,7 @@ const PHONE_HREF = 'tel:+302108011311';
 
 const links = [
     { to: '/', label: 'home' },
+    { to: '/today', label: 'today' },
     { to: '/yacht-supplies', label: 'yachtSupplies' },
     { to: '/gallery', label: 'gallery' },
     { to: '/awards', label: 'awards' },
