@@ -65,6 +65,8 @@ const translations = {
         todayEmpty: 'Η λίστα για σήμερα δεν είναι ακόμη έτοιμη. ' +
             'Τηλεφωνήστε μας για να μάθετε τι έχουμε σήμερα.',
         todayError: 'Δεν ήταν δυνατή η φόρτωση της λίστας.',
+        todayClosed: 'Τις Κυριακές το κατάστημα είναι κλειστό. ' +
+            'Η λίστα με τα φρέσκα ψάρια επιστρέφει τη Δευτέρα.',
         retry: 'Δοκιμάστε ξανά',
         todayNote: 'Η διαθεσιμότητα αλλάζει μέσα στη μέρα.',
         todayCall: 'Καλέστε για διαθεσιμότητα',
@@ -171,6 +173,8 @@ const translations = {
         todayEmpty: 'Today\'s list isn\'t ready yet. ' +
             'Call us to find out what we have today.',
         todayError: 'The list could not be loaded.',
+        todayClosed: 'The shop is closed on Sundays. ' +
+            'The list of fresh fish is back on Monday.',
         retry: 'Try again',
         todayNote: 'Availability changes during the day.',
         todayCall: 'Call to check availability',

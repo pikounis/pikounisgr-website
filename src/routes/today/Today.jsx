@@ -10,7 +10,7 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import { withStyles } from 'libraries/styles';
 import I18n from 'components/I18n/I18n';
 import PageHero from 'components/pageHero';
-import { fetchTodaysFish } from './fetchTodaysFish';
+import { fetchTodaysFish, isClosedToday } from './fetchTodaysFish';
 import styles from './styles';
 
 const PHONE_HREF = 'tel:+302108011311';
@@ -20,14 +20,21 @@ const COLUMNS = { xs: 6, sm: 4, md: 3 };
 // The fish in the shop today (one list, each once), each with its photo when
 // the shop has one. Names are as the shop calls them, in Greek on both languages.
 const Today = ({ classes }) => {
-    // { status: 'loading' | 'ready' | 'error', fish }
-    const [state, setState] = useState({ status: 'loading', fish: [] });
+    // { status: 'loading' | 'ready' | 'error' | 'closed', fish }
+    const [state, setState] = useState(() => ({
+        status: isClosedToday() ? 'closed' : 'loading',
+        fish: [],
+    }));
     const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
+        // Closed on Sundays: nothing to fetch
+        // (the initial state is already 'closed')
+        if (isClosedToday()) return undefined;
         const controller = new AbortController();
         fetchTodaysFish({ signal: controller.signal })
-            .then((fish) => setState({ status: 'ready', fish }))
+            // Sunday may have started while the page was open
+            .then((fish) => setState({ status: isClosedToday() ? 'closed' : 'ready', fish }))
             .catch((err) => {
                 if (err.name === 'AbortError') return;
                 console.error(err);
@@ -83,6 +90,12 @@ const Today = ({ classes }) => {
                         </div>
                     )}
 
+                    {status === 'closed' && (
+                        <Typography className={classes.message}>
+                            <I18n t="todayClosed" />
+                        </Typography>
+                    )}
+
                     {status === 'ready' && fish.length === 0 && (
                         <Typography className={classes.message}>
                             <I18n t="todayEmpty" />
@@ -116,20 +129,22 @@ const Today = ({ classes }) => {
                         </Grid>
                     )}
 
-                    <div className={classes.cta}>
-                        <Typography className={classes.ctaText}>
-                            <I18n t="todayNote" />
-                        </Typography>
-                        <Button
-                            href={PHONE_HREF}
-                            variant="contained"
-                            startIcon={<PhoneIcon />}
-                            disableElevation
-                            className={classes.callButton}
-                        >
-                            <I18n t="todayCall" />
-                        </Button>
-                    </div>
+                    {status !== 'closed' && (
+                        <div className={classes.cta}>
+                            <Typography className={classes.ctaText}>
+                                <I18n t="todayNote" />
+                            </Typography>
+                            <Button
+                                href={PHONE_HREF}
+                                variant="contained"
+                                startIcon={<PhoneIcon />}
+                                disableElevation
+                                className={classes.callButton}
+                            >
+                                <I18n t="todayCall" />
+                            </Button>
+                        </div>
+                    )}
                 </section>
             </Container>
         </div>

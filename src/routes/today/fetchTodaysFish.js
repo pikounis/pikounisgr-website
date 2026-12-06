@@ -24,6 +24,15 @@ export const parseTodaysFish = (json) => (Array.isArray(json) ? json : [])
             : null,
     }));
 
+/**
+ * The shop is closed on Sundays (Greek time, wherever the visitor is), so
+ * there's no list. The app's function also answers [] then.
+ */
+export const isClosedToday = (now = new Date()) => new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Athens',
+    weekday: 'short',
+}).format(now) === 'Sun';
+
 /** Throws when the list can't be loaded. */
 export const fetchTodaysFish = async ({ signal } = {}) => {
     const res = await fetch(FISH_URL, { signal });
