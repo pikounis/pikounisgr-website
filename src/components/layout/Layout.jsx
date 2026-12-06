@@ -1,9 +1,23 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
+import { withStyles } from 'libraries/styles';
 import NavBar from './components/navBar';
 import Footer from './components/footer';
 
-const Layout = ({ children }) => {
+// At least a screen tall, with the content stretching, so the footer sits at
+// the bottom even on a short page on a big screen.
+const styles = {
+    page: {
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+        // Phones: the visible height, without the browser's bars
+        '@supports (min-height: 100dvh)': { minHeight: '100dvh' },
+    },
+    main: { flex: '1 0 auto' },
+};
+
+const Layout = ({ children, classes }) => {
     const { pathname } = useLocation();
 
     // Start each page at the top, like a normal page load.
@@ -14,12 +28,12 @@ const Layout = ({ children }) => {
     }, [pathname]);
 
     return (
-        <div>
+        <div className={classes.page}>
             <NavBar />
-            <main>{children}</main>
+            <main className={classes.main}>{children}</main>
             <Footer />
         </div>
     );
 };
 
-export default Layout;
+export default withStyles(styles)(Layout);
