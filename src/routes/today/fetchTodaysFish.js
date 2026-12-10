@@ -3,9 +3,9 @@
 // [{ "name": "Γαρίδα", "photo": "<id>" }, { "name": "Λαυράκι" }], and each
 // fish's photo at <function>/photo/<id>. Staff choose there which fish show.
 // VITE_FISH_URL=https://onefish-fish-dev.web.app yarn start  → the app's test project
-// pikounis-today.web.app until today.pikounis.gr is connected; both are the
-// same Firebase Hosting site, which caches the photos near the visitor
-const PROD_URL = 'https://pikounis-today.web.app';
+// A Firebase Hosting site in front of the app's function (also at
+// pikounis-today.web.app), which caches the photos near the visitor
+const PROD_URL = 'https://today.pikounis.gr';
 export const FISH_URL = import.meta.env.VITE_FISH_URL || PROD_URL;
 
 const PHOTO_ID = /^[A-Za-z0-9]{1,64}$/;
